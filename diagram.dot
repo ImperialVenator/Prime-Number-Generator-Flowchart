@@ -1,0 +1,22 @@
+digraph PrimeNumbers {
+    node [shape=rectangle, fontname="Consolas"];
+
+    Start [shape=oval, label="Start"];
+    Input [shape=parallelogram, label="Get user input (limit)"];
+    Loop [shape=rectangle, label="Set X = 2"];
+    CheckPrime [shape=diamond, label="Is X a prime number?"];
+    AddList [shape=rectangle, label="Add X to a list"];
+    Increment [shape=rectangle, label="X = X + 1"];
+    Output [shape=parallelogram, label="Output prime list"];
+    End [shape=oval, label="End"];
+
+    Start -> Input -> Loop -> CheckPrime;
+    CheckPrime -> AddList [label="Yes"];
+    CheckPrime -> Increment [label="No"];
+    AddList -> Increment;
+    Increment -> CheckPrime [label="Until X <= limit"];
+    CheckPrime -> Output [label="Done"];
+    Output -> End;
+}
+
+
